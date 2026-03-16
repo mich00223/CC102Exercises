@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+void analyze(int *arr, int s, int sub)
+{
+    int i, j;
+    int highest = -1;
+
+    cout << "\nGrade Matrix:\n";
+    for(i = 0; i < s; i++)
+    {
+        for(j = 0; j < sub; j++)
+        {
+            cout << *(arr + i * sub + j) << " ";
+        }
+        cout << endl;
+    }
+
+    cout << "\nAverage grade per student:\n";
+    for(i = 0; i < s; i++)
+    {
+        int sum = 0;
+        for(j = 0; j < sub; j++)
+        {
+            sum = sum + *(arr + i * sub + j);
+        }
+
+        cout << "Student " << i + 1 << ": " << (float)sum / sub << endl;
+    }
+
+    for(i = 0; i < s; i++)
+    {
+        for(j = 0; j < sub; j++)
+        {
+            int g = *(arr + i * sub + j);
+            if(g > highest)
+            {
+                highest = g;
+            }
+        }
+    }
+
+    cout << "\nHighest grade: " << highest << endl;
+}
+
+int main()
+{
+    int students, subjects;
+    int grades[50][50];
+    int i, j;
+
+    cout << "Number of students: ";
+    cin >> students;
+
+    cout << "Number of subjects: ";
+    cin >> subjects;
+
+    cout << "\nEnter grades\n";
+    for(i = 0; i < students; i++)
+    {
+        for(j = 0; j < subjects; j++)
+        {
+            cout << "Student " << i + 1 << " Subject " << j + 1 << ": ";
+            cin >> grades[i][j];
+        }
+    }
+
+    analyze(&grades[0][0], students, subjects);
+
+    return 0;
+}
